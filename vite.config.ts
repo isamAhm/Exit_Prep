@@ -6,4 +6,6 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  // Required for Vercel: without Lovable sandbox context, the deploy plugin is skipped unless forced.
+  nitro: { preset: "vercel" },
 });
