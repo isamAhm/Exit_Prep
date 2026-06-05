@@ -93,6 +93,21 @@ TanStack Start will automatically generate the correct Vercel serverless functio
 
 ## Troubleshooting
 
+### 404 NOT_FOUND Error After Deployment
+If you see a 404 error with code `N07_FOUND` after deploying:
+
+1. **Check Build Output**: Verify the build completed successfully in Vercel logs
+2. **Rebuild and Redeploy**: 
+   ```bash
+   git add vercel.json nitro.config.ts
+   git commit -m "Fix Vercel routing configuration"
+   git push
+   ```
+3. **Clear Build Cache**: In Vercel dashboard, go to Settings → General → scroll to "Build & Development Settings" and toggle "Clear Build Cache"
+4. **Verify Configuration**: Ensure `vercel.json` and `nitro.config.ts` are properly configured (files should be in your repo now)
+
+The 404 error typically happens when Vercel doesn't understand how to route requests to your TanStack Start server. The `vercel.json` and updated `nitro.config.ts` files fix this.
+
 ### Build fails with "Module not found"
 - Clear Vercel build cache and redeploy
 - Ensure all dependencies are in `package.json`

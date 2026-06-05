@@ -4,11 +4,6 @@ export default defineNitroConfig({
     srcDir: "src",
     preset: "vercel",
     serveStatic: true,
-    output: {
-        dir: ".output",
-        serverDir: ".output/server",
-        publicDir: ".output/public",
-    },
     routeRules: {
         "/**": {
             headers: {
